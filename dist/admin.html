@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./admin.css">
+  <link rel="stylesheet" href="./admin-logo.css">
+  <title>StokFiyat — Marka Yönetimi</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span>StokFiyat</span></a>
+    <span class="privacy">Yönetim paneli</span>
+  </header>
+  <main class="admin-shell">
+    <section id="loginPanel" class="admin-card login-card">
+      <p class="eyebrow">YÖNETİCİ</p>
+      <h1>Marka yapılarını yönetin</h1>
+      <p>Müşterilerin eklediği yeni yapıları incelemek için yönetici anahtarınızı girin.</p>
+      <label><span>Yönetici anahtarı</span><input id="tokenInput" type="password" autocomplete="current-password"></label>
+      <button id="loginButton" class="primary" type="button">Panele gir</button>
+      <small id="loginError"></small>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="admin-heading"><div><p class="eyebrow">MARKA KÜTÜPHANESİ</p><h1>İnceleme kuyruğu</h1></div><button id="logoutButton" class="change-brand" type="button">Çıkış</button></div>
+      <div class="admin-stats"><span><strong id="pendingCount">0</strong> bekleyen</span><span><strong id="approvedCount">0</strong> onaylı</span></div>
+      <div id="brandQueue" class="brand-queue"></div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="description" content="Katalog PDF'lerinden stok kodu ve fiyat bilgilerini hızlıca çıkarın.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M19 14h20l8 8v28H19z' fill='%23fff'/%3E%3Cpath d='M39 14v10h10' fill='none' stroke='%232563eb' stroke-width='4'/%3E%3Cpath d='M25 33h16M25 40h11' stroke='%2393c5fd' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./theme.css">
+  <title>StokFiyat — PDF'den Excel'e</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="StokFiyat ana sayfa">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+      <span>StokFiyat</span>
+    </a>
+    <div class="topbar-actions">
+      <button id="changeBrandButton" class="change-brand" type="button" hidden>Marka değiştir</button>
+      <span class="privacy"><span aria-hidden="true">●</span> PDF dosyanız saklanmaz</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="brandPicker" class="brand-picker" aria-labelledby="brand-picker-title">
+      <div class="picker-heading">
+        <span class="picker-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span>
+        <p class="eyebrow">BAŞLANGIÇ</p>
+        <h1 id="brand-picker-title">Hangi katalogla çalışacaksınız?</h1>
+        <p>Kayıtlı bir markayla devam edin veya yeni bir katalog yapısı oluşturun.</p>
+      </div>
+      <div id="brandCards" class="brand-cards"></div>
+      <button id="newBrandButton" class="new-brand-card" type="button">
+        <span class="new-brand-plus" aria-hidden="true">+</span>
+        <span><strong>Yeni marka ekle</strong><small>Yeni marka bilgilerini tanımlayın</small></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+      </button>
+    </section>
+
+    <div id="appWorkspace" hidden>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">PDF'DEN EXCEL'E</p>
+        <h1 id="page-title">Katalogdaki ürünlerin fiyat listesini çıkarın.</h1>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="PDF analiz ayarları">
+      <div class="panel upload-panel">
+        <div class="panel-head">
+          <span class="step">01</span>
+          <div><h2>Kataloğu ekleyin</h2></div>
+        </div>
+        <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden>
+        <button id="dropzone" class="dropzone" type="button" aria-describedby="uploadHint">
+          <span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 15v4h14v-4"/></svg></span>
+          <strong id="dropTitle">PDF'yi buraya bırakın</strong>
+          <span id="uploadHint">veya seçmek için tıklayın</span>
+          <span class="file-pill" id="filePill" hidden><span id="fileName"></span><small id="fileSize"></small></span>
+        </button>
+        <div class="upload-meta"><span>PDF</span><span>200–500 sayfalık kataloglara uygun</span></div>
+      </div>
+
+      <div class="panel config-panel">
+        <div class="panel-head">
+          <span class="step">02</span>
+          <div><h2>Aranacak yapıyı gösterin</h2></div>
+        </div>
+        <label class="field">
+          <span>Marka <small>isteğe bağlı</small></span>
+          <input id="brandInput" list="brandList" autocomplete="off" placeholder="Örn. Franke">
+          <datalist id="brandList"></datalist>
+          <em id="brandHint">Bu markanın deseni sonraki kullanım için kaydedilir.</em>
+        </label>
+        <label class="field grow">
+          <span>Stok kodu veya model ismi örneği</span>
+          <textarea id="examplesInput" rows="3" spellcheck="false" placeholder="101.0692.523&#10;101.0692.524"></textarea>
+        </label>
+        <label class="field">
+          <span>Fiyat örneği <small>isteğe bağlı</small></span>
+          <textarea id="priceExamplesInput" rows="2" spellcheck="false" placeholder="65.350,00 TL&#10;₺39.990"></textarea>
+        </label>
+        <button id="startButton" class="primary" type="button" disabled>
+          <span>Hızlı taramayı başlat</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="results" aria-labelledby="results-title">
+      <div class="results-head">
+        <div>
+          <h2 id="results-title">Bulunan kayıtlar</h2>
+        </div>
+        <div class="result-actions">
+          <span id="statusBadge" class="status-badge"><i></i><span>Hazır</span></span>
+          <button id="exportButton" class="secondary" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>
+            Excel'e aktar
+          </button>
+        </div>
+      </div>
+
+      <div id="progressBox" class="progress-box" hidden>
+        <div class="progress-copy"><strong id="pageProgress">0 / 0 sayfa tarandı</strong><span id="foundProgress">0 kayıt bulundu</span></div>
+        <div class="progress-track" aria-label="Tarama ilerlemesi"><span id="progressBar"></span></div>
+        <button id="cancelButton" type="button" class="text-button">Taramayı durdur</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Stok Kodu / Model İsmi</th><th scope="col">Liste Fiyatı</th><th scope="col" class="page-col">Sayfa</th></tr></thead>
+          <tbody id="resultBody">
+            <tr class="empty-row"><td colspan="3"><span class="empty-icon" aria-hidden="true">⌁</span><strong>Sonuçlar burada görünecek</strong><small>Tarama başladığında bulunan kayıtlar anlık eklenir.</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <dialog id="priceDialog" aria-labelledby="priceTitle">
+    <form id="priceForm">
+      <h2 id="priceTitle">Diğer fiyatları da ekleyelim mi?</h2>
+      <p>Liste fiyatı her zaman Excel’e eklenir. Seçtiğin her ek fiyat ayrı bir sütunda gösterilir.</p>
+      <div id="priceOptions"></div>
+      <footer><button id="priceCancel" type="button">Vazgeç</button><button type="submit">Excel’e aktar</button></footer>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script src="./list-price.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

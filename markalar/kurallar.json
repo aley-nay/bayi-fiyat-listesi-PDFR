@@ -1,0 +1,101 @@
+[
+  {
+    "name": "Arçelik",
+    "slug": "arcelik",
+    "stock_pattern_source": "(?<![A-Za-z0-9ÇĞİÖŞÜ.,])(?:[1-9][0-9]{3,5}[ -]?(?!(?:TL|TRY|EUR|USD|WATT|KWH|RPM|KG|BTU|DEV|MM|CM|W|V|HZ|LT|DB|L)(?![A-Z]))[A-ZÇĞİÖŞÜ]{1,5}(?:[0-9]{1,2}[A-Z]?)?|(?:CM|BM|KM|BMA|BFC|BKK|KMP|MD|AFC|P|OCD|S|ADE|ARC|BDE|BKS|BMD|BCE|BCT|BBO|BSUF|BFC|HIC|HII|BIM|BIE|BDF|BMF|ACM|D|F|K)[ -]?[0-9]{3,6}(?:[ -]?[A-ZÇĞİÖŞÜ]{1,4})?)(?![A-Za-z0-9ÇĞİÖŞÜ])",
+    "stock_pattern_label": "Arçelik · 10120 MA / 270561 EI / AFC 340 B",
+    "price_pattern_source": "(?<![\\d.,])(?:\\d{1,3}(?:\\.\\d{3})+(?:,\\d{2})?|\\d{2,7},\\d{2}|\\d{3,7}(?=\\s*(?:TL|₺|TRY))|(?<=₺)\\d{3,7})(?![\\d.,])",
+    "price_pattern_label": "TL / ₺ · 39.990,00 veya 39.990",
+    "example_count": 3,
+    "logo_mime": "image/webp",
+    "logo": "arcelik.webp"
+  },
+  {
+    "name": "Beko",
+    "slug": "beko",
+    "stock_pattern_source": "(?<![A-Za-z0-9ÇĞİÖŞÜ.,])(?:[1-9][0-9]{3,5}[ -]?(?!(?:TL|TRY|EUR|USD|WATT|KWH|RPM|KG|BTU|DEV|MM|CM|W|V|HZ|LT|DB|L)(?![A-Z]))[A-ZÇĞİÖŞÜ]{1,5}(?:[0-9]{1,2}[A-Z]?)?|(?:CM|BM|KM|BMA|BFC|BKK|KMP|MD|AFC|P|OCD|S|ADE|ARC|BDE|BKS|BMD|BCE|BCT|BBO|BSUF|BFC|HIC|HII|BIM|BIE|BDF|BMF|ACM|D|F|K)[ -]?[0-9]{3,6}(?:[ -]?[A-ZÇĞİÖŞÜ]{1,4})?)(?![A-Za-z0-9ÇĞİÖŞÜ])",
+    "stock_pattern_label": "Beko · 670475 IESC / 670480 MB / CM 10120",
+    "price_pattern_source": "(?<![\\d.,])(?:\\d{1,3}(?:\\.\\d{3})+(?:,\\d{2})?|\\d{2,7},\\d{2}|\\d{3,7}(?=\\s*(?:TL|₺|TRY))|(?<=₺)\\d{3,7})(?![\\d.,])",
+    "price_pattern_label": "TL / ₺ · 39.990,00 veya 39.990",
+    "example_count": 3,
+    "logo_mime": "image/png",
+    "logo": "beko.png"
+  },
+  {
+    "name": "Bosch",
+    "slug": "bosch",
+    "stock_pattern_source": "(?<![A-Za-z0-9ÇĞİÖŞÜ.,])(?=[A-Z0-9]{8,12}(?![A-Z0-9]))[A-Z]{2,4}[0-9]{1,4}[A-Z0-9]{2,8}(?:/[0-9]{2})?(?![A-Za-z0-9ÇĞİÖŞÜ])",
+    "stock_pattern_label": "Bosch · KGN56LBE0N / SMS4IKW62T / WGA244Z0TR",
+    "price_pattern_source": "(?<![\\d.,])(?:\\d{1,3}(?:\\.\\d{3})+(?:,\\d{2})?|\\d{2,7},\\d{2}|\\d{3,7}(?=\\s*(?:TL|₺|TRY))|(?<=₺)\\d{3,7})(?![\\d.,])",
+    "price_pattern_label": "TL / ₺ · 39.990,00 veya 39.990",
+    "example_count": 3,
+    "logo_mime": "image/jpeg",
+    "logo": "bosch.jpeg"
+  },
+  {
+    "name": "Electrolux",
+    "slug": "electrolux",
+    "stock_pattern_source": "(?:(?<!\\d)9\\d{2}[\\s.-]?\\d{3}[\\s.-]?\\d{3}(?!\\d)|(?<![A-Za-z0-9])(?=[A-Z0-9]{7,12}(?![A-Za-z0-9]))(?=[A-Z0-9]*[A-Z])(?=[A-Z0-9]*\\d)[A-Z0-9]{7,12}(?![A-Za-z0-9]))",
+    "stock_pattern_label": "PNC: 9 hane · PNC yoksa model no: 7–12 karakter",
+    "price_pattern_source": "(?<![\\d.,])\\d{1,3}(?:\\.\\d{3})*,\\d{2,3}(?![\\d.,])",
+    "price_pattern_label": "Türkçe fiyat: 2 veya 3 ondalık hane",
+    "example_count": 1,
+    "logo_mime": "image/webp",
+    "logo": "electrolux.webp"
+  },
+  {
+    "name": "Franke",
+    "slug": "franke",
+    "stock_pattern_source": "(?<![A-Za-z0-9])\\d{3}\\.\\d{4}\\.\\d{3}(?![A-Za-z0-9])",
+    "stock_pattern_label": "\\d{3}\\.\\d{4}\\.\\d{3}",
+    "price_pattern_source": "(?<![\\d.,])(?:\\d{1,3}(?:\\.\\d{3})*,\\d{2})(?![\\d.,])",
+    "price_pattern_label": "65.350,00",
+    "example_count": 1,
+    "logo_mime": "image/webp",
+    "logo": "franke.webp"
+  },
+  {
+    "name": "Profilo",
+    "slug": "profilo",
+    "stock_pattern_source": "(?<![A-Za-z0-9ÇĞİÖŞÜ.,])(?=[A-Z0-9]{8,12}(?![A-Z0-9]))[A-Z]{2,4}[0-9]{1,4}[A-Z0-9]{2,8}(?:/[0-9]{2})?(?![A-Za-z0-9ÇĞİÖŞÜ])",
+    "stock_pattern_label": "Profilo · BD2058W2VV / BD2058W2VV/02 / BM4221EG",
+    "price_pattern_source": "(?<![\\d.,])(?:\\d{1,3}(?:\\.\\d{3})+(?:,\\d{2})?|\\d{2,7},\\d{2}|\\d{3,7}(?=\\s*(?:TL|₺|TRY))|(?<=₺)\\d{3,7})(?![\\d.,])",
+    "price_pattern_label": "TL / ₺ · 39.990,00 veya 39.990",
+    "example_count": 3,
+    "logo_mime": "image/png",
+    "logo": "profilo.png"
+  },
+  {
+    "name": "Siemens",
+    "slug": "siemens",
+    "stock_pattern_source": "(?<![A-Za-z0-9ÇĞİÖŞÜ.,])(?=[A-Z0-9]{8,12}(?![A-Z0-9]))[A-Z]{2,4}[0-9]{1,4}[A-Z0-9]{2,8}(?:/[0-9]{2})?(?![A-Za-z0-9ÇĞİÖŞÜ])",
+    "stock_pattern_label": "Siemens · KG56NCXD0N / SN23IW62KT / KI82LADD0",
+    "price_pattern_source": "(?<![\\d.,])(?:\\d{1,3}(?:\\.\\d{3})+(?:,\\d{2})?|\\d{2,7},\\d{2}|\\d{3,7}(?=\\s*(?:TL|₺|TRY))|(?<=₺)\\d{3,7})(?![\\d.,])",
+    "price_pattern_label": "TL / ₺ · 39.990,00 veya 39.990",
+    "example_count": 3,
+    "logo_mime": "image/png",
+    "logo": "siemens.png"
+  },
+  {
+    "name": "Teka",
+    "slug": "teka",
+    "stock_pattern_source": "(?<![A-Za-z0-9])\\d{9}(?![A-Za-z0-9])",
+    "stock_pattern_label": "\\d{9}",
+    "price_pattern_source": "(?<![\\d.,])(?:\\d{1,3}(?:\\.\\d{3})+\\s*(?:TL|₺))(?![\\d.,])",
+    "price_pattern_label": "6.719 ₺",
+    "example_count": 1,
+    "logo_mime": "image/png",
+    "logo": "teka.png"
+  },
+  {
+    "name": "Vestel",
+    "slug": "vestel",
+    "stock_pattern_source": "(?<![A-Za-z0-9ÇĞİÖŞÜ.,])(?:NFK|NF|NFKY|CMI|CMİ|CM|BM|KM|BMA|AF|AO|AD|SF|MF|FD|CD|SD|SC|MD|CDE|DD|KMI|KMIY|CMIY|BMH|BME|CME|BD|PUZZLE|RETRO|TRM|VBU|VBO|VFO|VEM|VEB|VEO|VFK|VKM)[ -]?[0-9]{3,6}(?:[ -]?(?:KX|EX|GI|G|X|S|W|B|A|E|I|Y|R|K|D|IX|GX|SX))?(?:[ -]WI[Ff]I)?(?![A-Za-z0-9ÇĞİÖŞÜ])",
+    "stock_pattern_label": "Vestel · CMI 99422 WIFI / BM 42132 X WIFI / NFK48111",
+    "price_pattern_source": "(?<![\\d.,])(?:\\d{1,3}(?:\\.\\d{3})+(?:,\\d{2})?|\\d{2,7},\\d{2}|\\d{3,7}(?=\\s*(?:TL|₺|TRY))|(?<=₺)\\d{3,7})(?![\\d.,])",
+    "price_pattern_label": "TL / ₺ · 39.990,00 veya 39.990",
+    "example_count": 3,
+    "logo_mime": "image/png",
+    "logo": "vestel.png"
+  }
+]
